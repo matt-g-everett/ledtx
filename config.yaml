@@ -1,7 +1,7 @@
 mqtt:
   username: user
   password: password
-  url: tcp://10.0.0.1:1883
+  url: tcp://127.0.0.1:1883
   mqttLogging: true
   topics:
     stream: home/xmastree/stream
@@ -9,3 +9,5 @@ mqtt:
     log: home/xmastree/log
     calibrateServer: home/xmastree/cal/server
     calibrateClient: home/xmastree/cal/client
+animation:
+  luminosityScale: 0.5

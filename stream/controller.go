@@ -22,11 +22,11 @@ const (
 
 var SaturationMin = SaturationMinChill
 var SaturationMax = SaturationMaxChill
-var LuminosityScale = 0.5
 
 // Controller that manages animations.
 type Controller struct {
 	calibrate           *Calibrate
+	config              Config
 	animationIndex      int
 	animationPlaylist   []string
 	animation           Animation
@@ -43,10 +43,11 @@ type Controller struct {
 }
 
 // NewController creates an instance of a Controller.
-func NewController(runtimeMs int64, frameRate float64, animationTime time.Duration,
+func NewController(config Config, runtimeMs int64, frameRate float64, animationTime time.Duration,
 	calibrate *Calibrate) *Controller {
 
 	c := new(Controller)
+	c.config = config
 
 	c.rainbowGradient = GradientTable{
 		{0.0, 1.0, 0.0},
@@ -193,13 +194,13 @@ func (c *Controller) CalculateFrame(runtimeMs int64) *Frame {
 		f = c.animation.CalculateFrame(runtimeMs)
 	}
 
-	if f != nil && LuminosityScale != 1.0 {
+	if f != nil && c.config.Animation.LuminosityScale != 1.0 {
 		scaled := NewFrame()
 		scaled.ackID = f.ackID
 		for i, pixel := range f.pixels {
-			pixel.R = pixel.R * LuminosityScale
-			pixel.G = pixel.G * LuminosityScale
-			pixel.B = pixel.B * LuminosityScale
+			pixel.R = pixel.R * c.config.Animation.LuminosityScale
+			pixel.G = pixel.G * c.config.Animation.LuminosityScale
+			pixel.B = pixel.B * c.config.Animation.LuminosityScale
 			scaled.pixels[i] = pixel
 		}
 		f = scaled

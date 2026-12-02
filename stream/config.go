@@ -15,4 +15,7 @@ type Config struct {
 			CalibrateServer string `yaml:"calibrateServer"`
 		}
 	} `yaml:"mqtt"`
+	Animation struct {
+		LuminosityScale float64 `yaml:"luminosityScale"`
+	} `yaml:"animation"`
 }

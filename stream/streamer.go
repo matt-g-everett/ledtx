@@ -29,7 +29,7 @@ func NewStreamer(config Config, client mqtt.Client) *Streamer {
 	s.calibrate = NewCalibrate(s.config, s.client)
 	frameRate := 1000.0 / float64(s.frameTimeMs)
 	log.Printf("Frame rate: %0.1f fps", frameRate)
-	c := NewController(s.runtimeMs, frameRate, 30*time.Second, s.calibrate)
+	c := NewController(s.config, s.runtimeMs, frameRate, 30*time.Second, s.calibrate)
 	s.animation = c
 	go c.Run() // The controller has a timer that needs to be started
 
