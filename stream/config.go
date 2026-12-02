@@ -16,6 +16,7 @@ type Config struct {
 		}
 	} `yaml:"mqtt"`
 	Animation struct {
-		LuminosityScale float64 `yaml:"luminosityScale"`
+		LuminosityScale float64  `yaml:"luminosityScale"`
+		Playlist        []string `yaml:"playlist"`
 	} `yaml:"animation"`
 }
