@@ -22,6 +22,7 @@ const (
 
 var SaturationMin = SaturationMinChill
 var SaturationMax = SaturationMaxChill
+var LuminosityScale = 0.5
 
 // Controller that manages animations.
 type Controller struct {
@@ -177,19 +178,31 @@ func (c *Controller) CalculateFrame(runtimeMs int64) *Frame {
 		f1 := c.animation.CalculateFrame(runtimeMs)
 		f2 := c.nextAnimation.CalculateFrame(runtimeMs)
 		if f1 == nil || f2 == nil {
-			return f2
-		}
+			f = f2
+		} else {
+			f = f1.InterpolateFrame(f2, c.transition)
+			c.transition += c.transitionIncrement
 
-		f = f1.InterpolateFrame(f2, c.transition)
-		c.transition += c.transitionIncrement
-
-		if c.transition >= 1.0 {
-			c.animation = c.nextAnimation
-			c.nextAnimation = nil
-			c.transition = 0.0
+			if c.transition >= 1.0 {
+				c.animation = c.nextAnimation
+				c.nextAnimation = nil
+				c.transition = 0.0
+			}
 		}
 	} else {
 		f = c.animation.CalculateFrame(runtimeMs)
+	}
+
+	if f != nil && LuminosityScale != 1.0 {
+		scaled := NewFrame()
+		scaled.ackID = f.ackID
+		for i, pixel := range f.pixels {
+			pixel.R = pixel.R * LuminosityScale
+			pixel.G = pixel.G * LuminosityScale
+			pixel.B = pixel.B * LuminosityScale
+			scaled.pixels[i] = pixel
+		}
+		f = scaled
 	}
 
 	return f
